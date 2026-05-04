@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 潜水�?-->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>Apparel_DivingSuit</defName>
+    <label>标准潜水�?/label>
+    <description>沉重的全封闭抗压潜水服。能保护佩戴者免受浅层水压的挤压，但会大幅降低移动速度�?/description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/DivingSuit/DivingSuit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <ArmorRating_Blunt>0.3</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.4</ArmorRating_Sharp>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.80</MoveSpeed>
+      <VacuumSpeedMultiplier>1.0</VacuumSpeedMultiplier>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>FullBody</li></bodyPartGroups>
+      <layers><li>Middle</li><li>Outer</li></layers>
+      <tags><li>DivingGear</li></tags>
+      <modExtensions>
+        <li Class="RimDive.ApparelExtension_Pressure"><maxSafePressureLevel>1</maxSafePressureLevel></li>
+      </modExtensions>
+    </apparel>
+    <recipeMaker>
+      <researchPrerequisite>Submarine_BasicDiving</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- 工程师潜水服 (深渊�? -->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>Apparel_DivingSuit_Advanced</defName>
+    <label>深渊级潜水服</label>
+    <description>采用钨钢和微型伺服系统打造的高级潜水服。即使在超深渊的致命水压下也能保证极高的灵活性�?/description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/DivingSuitAdvanced/DivingSuitAdvanced</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <ArmorRating_Blunt>0.5</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.6</ArmorRating_Sharp>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.20</MoveSpeed>
+      <VacuumSpeedMultiplier>1.0</VacuumSpeedMultiplier>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups><li>FullBody</li></bodyPartGroups>
+      <layers><li>Middle</li><li>Outer</li></layers>
+      <tags><li>DivingGear_Advanced</li></tags>
+      <modExtensions>
+        <li Class="RimDive.ApparelExtension_Pressure"><maxSafePressureLevel>5</maxSafePressureLevel></li>
+      </modExtensions>
+    </apparel>
+    <recipeMaker>
+      <researchPrerequisite>Submarine_AdvancedDiving</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- 高压氧气�?-->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>Apparel_OxygenTank</defName>
+    <label>高压氧气�?/label>
+    <description>潜水服的配套供氧设备。装备后自动消耗耐久度。当耐久度降低至1%时将失效，不再提供窒息与真空伤害免疫。可以通过制氧机补充耐久�?/description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/OxygenTank</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Normal</tickerType>
+    <statBases>
+      <MaxHitPoints>1000</MaxHitPoints>
+      <Mass>5</Mass>
+      <Flammability>0</Flammability>
+      <EquipDelay>1</EquipDelay>
+    </statBases>
+    <apparel>
+      <bodyPartGroups><li>Torso</li></bodyPartGroups>
+      <layers><li>Belt</li></layers>
+      <tags><li>DivingGear_Tank</li></tags>
+    </apparel>
+    <comps>
+      <li Class="RimDive.CompProperties_OxygenTank">
+        <consumeRatePerTick>0.1</consumeRatePerTick> <!-- Durability drop -->
+      </li>
+    </comps>
+    <recipeMaker>
+      <researchPrerequisite>Submarine_BasicDiving</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- 潜艇制氧�?(充气�? -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Submarine_OxygenGenerator</defName>
+    <label>潜艇制氧机与充气�?/label>
+    <description>消耗电力从海水中提取氧气，维持舱内气压，并为高压氧气罐充气（修复耐久）。小人可以携带氧气罐在此交互以重新充能�?/description>
+    <thingClass>RimDive.Building_OxygenGenerator</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Submarine/OxygenGenerator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <WorkToBuild>2500</WorkToBuild>
+    </statBases>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>600</basePowerConsumption>
+      </li>
+    </comps>
+    <building>
+      <isAirtight>false</isAirtight>
+    </building>
+    <modExtensions>
+      <li Class="RimDive.BuildingExtension_SubmarineOnly" />
+    </modExtensions>
+    <researchPrerequisites>
+      <li>Submarine_BasicEngineering</li>
+    </researchPrerequisites>
+  </ThingDef>
+</Defs>

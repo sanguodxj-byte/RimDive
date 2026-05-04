@@ -1,0 +1,20 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# RimWorld specific
+# We keep Assemblies if you want to distribute the DLL via git, 
+# but usually it's better to build it locally.
+# Assemblies/*.dll
+
+# OS generated files
+.DS_Store
+Thumbs.db

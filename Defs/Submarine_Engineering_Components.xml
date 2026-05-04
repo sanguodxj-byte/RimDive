@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 接线�?(Junction Box) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Submarine_JunctionBox</defName>
+    <label>潜艇接线�?/label>
+    <description>潜艇电力网络的枢纽节点。负责传输极高的电压，但其内部元件非常脆弱。它会随着时间推移自然老化，如果浸泡在水中，更会迅速短路并引发火灾。必须派人定期进行维修保养�?/description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Submarine/JunctionBox</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>800</WorkToBuild>
+      <Flammability>1.0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <comps>
+      <!-- 作为电缆节点传递电�?-->
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTransmitter</compClass>
+        <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="RimDive.CompProperties_JunctionBox">
+        <deteriorationRate>0.5</deteriorationRate> <!-- 每天下降血�?-->
+        <waterDamageRate>15.0</waterDamageRate> <!-- 进水时每�?60ticks)下降血�?-->
+      </li>
+    </comps>
+    <building>
+      <isAirtight>false</isAirtight>
+    </building>
+    <modExtensions>
+      <li Class="RimDive.BuildingExtension_SubmarineOnly" />
+    </modExtensions>
+    <researchPrerequisites>
+      <li>Submarine_BasicEngineering</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- 排水�?(Water Pump) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Submarine_WaterPump</defName>
+    <label>高压排水�?/label>
+    <description>潜艇防沉的最后一道防线。当船舱破损涌入海水时，排水泵可以强行将室内的积水抽干（将被水覆盖的地面转换回潜艇甲板），前提是破损的舱壁已经被修复并且供电正常�?/description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Submarine/WaterPump</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <WorkToBuild>2000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Steel>50</Steel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>800</basePowerConsumption> <!-- 高耗电 -->
+      </li>
+      <li Class="RimDive.CompProperties_WaterPump">
+        <pumpRate>2</pumpRate> <!-- �?x 秒抽干一格水 -->
+      </li>
+    </comps>
+    <building>
+      <isAirtight>false</isAirtight>
+    </building>
+    <modExtensions>
+      <li Class="RimDive.BuildingExtension_SubmarineOnly" />
+    </modExtensions>
+    <researchPrerequisites>
+      <li>Submarine_BasicEngineering</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- 工程扳手 (Wrench) - 维修专用 -->
+  <ThingDef ParentName="BaseMeleeWeapon_Blunt">
+    <defName>Tool_EngineerWrench</defName>
+    <label>工程扳手</label>
+    <description>一把沉重的钢制大扳手。除了能在关键时刻敲碎画皮感染者的脑壳外，携带它的殖民者在维修接线盒、引擎等潜艇机械设备时能获得极大的效率提升�?/description>
+    <graphicData>
+      <texPath>Things/Item/Weapon/Submarine/EngineerWrench</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <WorkToMake>3000</WorkToMake>
+      <Mass>2.5</Mass>
+    </statBases>
+    <costList>
+      <Steel>30</Steel>
+    </costList>
+    <tools>
+      <li>
+        <label>head</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>15</power>
+        <cooldownTime>2.0</cooldownTime>
+      </li>
+    </tools>
+    <equippedStatOffsets>
+      <FixBrokenDownBuildingSuccessChance>0.5</FixBrokenDownBuildingSuccessChance>
+      <ConstructionSpeed>0.3</ConstructionSpeed> <!-- 提高 30% 建�?维修速度 -->
+    </equippedStatOffsets>
+    <recipeMaker>
+      <researchPrerequisite>Submarine_BasicEngineering</researchPrerequisite>
+      <recipeUsers><li>FueledSmithy</li><li>ElectricSmithy</li></recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>

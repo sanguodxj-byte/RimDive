@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <TerrainDef>
+    <defName>Submarine_Plating</defName>
+    <label>潜艇甲板</label>
+    <description>由钨钢加固的重型甲板。它是潜艇的基础，提供了在深海中行走和建造重型机械的支撑。必须在深水区建造。一旦铺设，原本无法通行的深水区将变为可自由通行的金属地面�?/description>
+    <texturePath>Terrains/Surfaces/SubmarinePlating</texturePath>
+    <edgeVisuals>Terrain_Metal</edgeVisuals>
+    <statBases>
+      <WorkToBuild>200</WorkToBuild>
+      <MoveSpeedModifier>1.2</MoveSpeedModifier>
+      <Cleanliness>0.5</Cleanliness>
+    </statBases>
+    <costList>
+      <Steel>15</Steel>
+    </costList>
+    <researchPrerequisites>
+      <li>Submarine_BasicEngineering</li>
+    </researchPrerequisites>
+    <affordances>
+      <li>Light</li>
+      <li>Medium</li>
+      <li>Heavy</li>
+      <li>GrownPlus</li>
+    </affordances>
+    <fertility>0</fertility>
+    <modExtensions>
+      <li Class="RimDive.TerrainExtension_Submarine">
+        <onlyInWater>true</onlyInWater>
+      </li>
+    </modExtensions>
+  </TerrainDef>
+</Defs>

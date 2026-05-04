@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 专属科技树标签 (Research Tab) -->
+  <ResearchTabDef>
+    <defName>SubmarineTechTab</defName>
+    <label>深渊科技</label>
+  </ResearchTabDef>
+
+  <!-- TIER 1: 浅海阶段 (Industrial) -->
+
+  <ResearchProjectDef>
+    <defName>Submarine_BasicEngineering</defName>
+    <label>基础潜艇工程</label>
+    <description>研究如何在极高水压下构建气密结构的理论，以及将逆重技术运用于压载排水系统的方法。解锁建造潜艇甲板、标准抗压舱壁和基础深潜引擎。</description>
+    <baseCost>1500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>Machining</li>
+    </prerequisites>
+    <researchViewX>0.00</researchViewX>
+    <researchViewY>2.00</researchViewY>
+    <tab>SubmarineTechTab</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>Submarine_BasicDiving</defName>
+    <label>基础潜水装备</label>
+    <description>掌握高压供氧技术。解锁制造标准潜水服和高压氧气罐，允许殖民者离开气密舱在水下安全作业。</description>
+    <baseCost>800</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>Submarine_BasicEngineering</li>
+    </prerequisites>
+    <researchViewX>1.00</researchViewX>
+    <researchViewY>1.00</researchViewY>
+    <tab>SubmarineTechTab</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>Submarine_BasicDefense</defName>
+    <label>基础潜艇防御</label>
+    <description>研究将武器安装在舰壳外侧并通过内壁硬接线控制的火控系统。解锁外部电磁炮和火控控制台。</description>
+    <baseCost>1200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>Submarine_BasicEngineering</li>
+    </prerequisites>
+    <researchViewX>1.00</researchViewX>
+    <researchViewY>3.00</researchViewY>
+    <tab>SubmarineTechTab</tab>
+  </ResearchProjectDef>
+
+  <!-- TIER 2: 深海阶段 (Spacer) -->
+
+  <ResearchProjectDef>
+    <defName>Submarine_ReinforcedStructures</defName>
+    <label>加固潜艇结构</label>
+    <description>使用玻璃钢材料大幅增强舱壁的抗压与防破坏能力。这是深入“深海”甚至“深渊”阶层而不被水压碾碎的前提。</description>
+    <baseCost>2500</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>Submarine_BasicEngineering</li>
+      <li>Fabrication</li>
+    </prerequisites>
+    <researchViewX>2.00</researchViewX>
+    <researchViewY>2.00</researchViewY>
+    <tab>SubmarineTechTab</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>Submarine_AdvancedDefense</defName>
+    <label>高级潜艇防御</label>
+    <description>更复杂的火炮设计。解锁连装电磁炮以提高火力密度，以及深海高射炮以驱散试图包围潜艇的长尾鲨群。</description>
+    <baseCost>3000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>Submarine_BasicDefense</li>
+      <li>Submarine_ReinforcedStructures</li>
+    </prerequisites>
+    <researchViewX>3.00</researchViewX>
+    <researchViewY>3.00</researchViewY>
+    <tab>SubmarineTechTab</tab>
+  </ResearchProjectDef>
+
+  <!-- TIER 3: 深渊与终局阶段 (Ultra) -->
+
+  <ResearchProjectDef>
+    <defName>Submarine_AbyssalEngineering</defName>
+    <label>深渊级工程</label>
+    <description>逆向解析从深渊巨兽甲壳或丘脑沉船中提取的“钨钢(Physicorium)”。解锁极具韧性的深渊级舱壁和高能效潜艇核反应堆。</description>
+    <baseCost>5000</baseCost>
+    <techLevel>Ultra</techLevel>
+    <prerequisites>
+      <li>Submarine_ReinforcedStructures</li>
+    </prerequisites>
+    <researchViewX>4.00</researchViewX>
+    <researchViewY>2.00</researchViewY>
+    <tab>SubmarineTechTab</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>Submarine_AdvancedDiving</defName>
+    <label>深渊潜水装备</label>
+    <description>使用钨钢和微型伺服系统打造的顶级潜水服。大幅降低在深海中的移动惩罚，并能抵御超深渊死区的致命水压。</description>
+    <baseCost>3500</baseCost>
+    <techLevel>Ultra</techLevel>
+    <prerequisites>
+      <li>Submarine_BasicDiving</li>
+      <li>Submarine_AbyssalEngineering</li>
+    </prerequisites>
+    <researchViewX>5.00</researchViewX>
+    <researchViewY>1.00</researchViewY>
+    <tab>SubmarineTechTab</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>Submarine_HeavyArtillery</defName>
+    <label>潜艇重型火炮</label>
+    <description>研究将大量电力瞬间转化为动能的电磁加速技术。解锁外部轨道炮，这是唯一能贯穿末日蠕虫重甲的物理手段。</description>
+    <baseCost>6000</baseCost>
+    <techLevel>Ultra</techLevel>
+    <prerequisites>
+      <li>Submarine_AdvancedDefense</li>
+      <li>Submarine_AbyssalEngineering</li>
+    </prerequisites>
+    <researchViewX>5.00</researchViewX>
+    <researchViewY>3.00</researchViewY>
+    <tab>SubmarineTechTab</tab>
+  </ResearchProjectDef>
+
+</Defs>

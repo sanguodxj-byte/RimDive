@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Submarine Sonar Component -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>SubmarineSonar</defName>
+    <label>submarine sonar</label>
+    <description>A high-frequency sonar system designed for deep-sea navigation. It can detect underwater landmarks, shipwrecks, and large biological threats at a distance.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/SubmarineSonar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>2000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <comps>
+      <li Class="RimDive.CompProperties_SubmarineSonar">
+        <scanRadius>15</scanRadius>
+      </li>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>200</basePowerConsumption>
+      </li>
+    </comps>
+    <designationCategory>Misc</designationCategory>
+    <building>
+      <isAirtight>false</isAirtight>
+    </building>
+  </ThingDef>
+
+  <!-- Submarine Engine (Derivative of GravEngine) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>SubmarineEngine</defName>
+    <label>submarine ballast engine</label>
+    <description>A heavy-duty ballast and propulsion system for deep-sea vessels. It allows a pressurized structure to move across the world map as a submarine caravan.</description>
+    <thingClass>RimWorld.Building_GravEngine</thingClass> <!-- Reusing Odyssey's engine logic -->
+    <graphicData>
+      <texPath>Things/Building/SubmarineEngine</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <WorkToBuild>5000</WorkToBuild>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>1000</basePowerConsumption>
+      </li>
+    </comps>
+    <designationCategory>Ship</designationCategory>
+    <building>
+        <isAirtight>true</isAirtight>
+    </building>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,629 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ==================== 小型集群生物 (Small Swarmers) ==================== -->
+
+  <!-- 爬行�?(Crawler) -->
+  <ThingDef ParentName="BasePawn">
+    <defName>AbyssalCrawler</defName>
+    <label>爬行�?/label>
+    <description>深海中最常见的群居食腐生物。单体脆弱，但通常成群结队通过声呐噪音追踪潜艇。其尖锐的口器能轻易撕开没有防护的潜水服�?/description>
+    <statBases>
+      <MoveSpeed>5.5</MoveSpeed>
+      <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.05</ArmorRating_Blunt>
+      <MaxHitPoints>80</MaxHitPoints>
+    </statBases>
+    <tools>
+      <li>
+        <label>bite</label>
+        <capacities><li>Bite</li></capacities>
+        <power>12</power>
+        <cooldownTime>1.5</cooldownTime>
+        <linkedBodyPartsGroup>Mouth</linkedBodyPartsGroup>
+      </li>
+    </tools>
+    <race>
+      <body>QuadrupedAnimalWithClawsTailAndJowl</body>
+      <baseBodySize>0.6</baseBodySize>
+      <baseHealthScale>0.8</baseHealthScale>
+      <herdAnimal>true</herdAnimal>
+      <wildness>0.9</wildness>
+      <lifeExpectancy>15</lifeExpectancy>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>AbyssalCrawler</defName>
+    <label>爬行�?/label>
+    <race>AbyssalCrawler</race>
+    <combatPower>45</combatPower>
+    <ecoSystemWeight>0.2</ecoSystemWeight>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/Crawler/Crawler</texPath><drawSize>1.2</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- 脊刺�?(Spineling) - 远程攻击 -->
+  <ThingDef ParentName="BasePawn">
+    <defName>AbyssalSpineling</defName>
+    <label>脊刺�?/label>
+    <description>一种体型较小但极具威胁的深海鱼类。能够从背部射出极其坚硬的骨刺，对出舱作业的潜水员构成致命的远程威胁�?/description>
+    <statBases>
+      <MoveSpeed>6.0</MoveSpeed>
+      <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+      <MaxHitPoints>60</MaxHitPoints>
+    </statBases>
+    <tools>
+      <li>
+        <label>teeth</label>
+        <capacities><li>Bite</li></capacities>
+        <power>8</power>
+        <cooldownTime>2.0</cooldownTime>
+      </li>
+    </tools>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Projectile_SpinelingSpike</defaultProjectile>
+        <warmupTime>1.2</warmupTime>
+        <range>15.9</range>
+        <burstShotCount>1</burstShotCount>
+      </li>
+    </verbs>
+    <race>
+      <body>Fish</body>
+      <baseBodySize>0.5</baseBodySize>
+      <baseHealthScale>0.6</baseHealthScale>
+      <wildness>0.9</wildness>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>AbyssalSpineling</defName>
+    <label>脊刺�?/label>
+    <race>AbyssalSpineling</race>
+    <combatPower>65</combatPower>
+    <ecoSystemWeight>0.15</ecoSystemWeight>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/Spineling/Spineling</texPath><drawSize>1.0</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- 脊刺鱼骨刺弹�?-->
+  <ThingDef ParentName="BaseProjectileNeolithic">
+    <defName>Projectile_SpinelingSpike</defName>
+    <label>脊刺鱼骨�?/label>
+    <graphicData><texPath>Things/Projectile/SpinelingSpike</texPath><graphicClass>Graphic_Single</graphicClass></graphicData>
+    <projectile>
+      <damageDef>Stab</damageDef>
+      <damageAmountBase>15</damageAmountBase>
+      <stoppingPower>1.0</stoppingPower>
+      <speed>40</speed>
+    </projectile>
+  </ThingDef>
+
+  <!-- ==================== 中型掠食�?(Medium Predators) ==================== -->
+
+  <!-- 泥偶迅猛�?(Mudraptor) - 破甲/破墙特化 -->
+  <ThingDef ParentName="BasePawn">
+    <defName>Mudraptor</defName>
+    <label>泥偶迅猛�?/label>
+    <description>拥有极厚装甲的掠食者。其标志性的巨大角质喙能够像开罐器一样撕开潜艇的标准舱壁。是中期航行时最危险的接舷战敌人�?/description>
+    <statBases>
+      <MoveSpeed>4.5</MoveSpeed>
+      <ArmorRating_Sharp>0.65</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.50</ArmorRating_Blunt>
+      <MaxHitPoints>250</MaxHitPoints>
+    </statBases>
+    <tools>
+      <li>
+        <label>heavy beak</label>
+        <capacities><li>Bite</li></capacities>
+        <power>22</power>
+        <cooldownTime>1.8</cooldownTime>
+        <armorPenetrationBase>0.40</armorPenetrationBase> <!-- 高穿�?-->
+      </li>
+      <li>
+        <label>claws</label>
+        <capacities><li>Scratch</li></capacities>
+        <power>15</power>
+        <cooldownTime>1.5</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <body>QuadrupedAnimalWithClawsTailAndJowl</body>
+      <baseBodySize>1.5</baseBodySize>
+      <baseHealthScale>2.5</baseHealthScale>
+      <wildness>0.95</wildness>
+      <lifeExpectancy>30</lifeExpectancy>
+      <useMeatFrom>AbyssalCrawler</useMeatFrom>
+    </race>
+    <modExtensions>
+      <li Class="RimDive.WeaponExtension_StructureDamage">
+        <wallDamageMultiplier>8.0</wallDamageMultiplier> <!-- 对舱壁造成 8 倍伤害，能迅速破�?-->
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>Mudraptor</defName>
+    <label>泥偶迅猛�?/label>
+    <race>Mudraptor</race>
+    <combatPower>150</combatPower>
+    <ecoSystemWeight>0.5</ecoSystemWeight>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/Mudraptor/Mudraptor</texPath><drawSize>1.8</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- 虎纹长尾�?(Tiger Thresher) - 高�?追光 -->
+  <ThingDef ParentName="BasePawn">
+    <defName>TigerThresher</defName>
+    <label>虎纹长尾�?/label>
+    <description>极具攻击性的流线型生物，常成群结队猎杀猎物。它们对光源极其敏感，开启潜艇聚光灯会立刻招致它们的围攻�?/description>
+    <statBases>
+      <MoveSpeed>7.5</MoveSpeed> <!-- 极高的移动速度 -->
+      <ArmorRating_Sharp>0.30</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
+      <MaxHitPoints>150</MaxHitPoints>
+    </statBases>
+    <tools>
+      <li>
+        <label>jaws</label>
+        <capacities><li>Bite</li></capacities>
+        <power>18</power>
+        <cooldownTime>1.2</cooldownTime>
+        <armorPenetrationBase>0.20</armorPenetrationBase>
+      </li>
+    </tools>
+    <race>
+      <body>Fish</body>
+      <baseBodySize>1.0</baseBodySize>
+      <baseHealthScale>1.5</baseHealthScale>
+      <wildness>0.95</wildness>
+    </race>
+    <comps>
+      <li Class="RimDive.CompProperties_SenseLightAndNoise" /> <!-- C# 组件：对光敏�?-->
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>TigerThresher</defName>
+    <label>虎纹长尾�?/label>
+    <race>TigerThresher</race>
+    <combatPower>120</combatPower>
+    <ecoSystemWeight>0.4</ecoSystemWeight>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/TigerThresher/TigerThresher</texPath><drawSize>1.5</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- 骨甲长尾�?(Bone Thresher) - 虎纹长尾鲨的重甲变种 -->
+  <ThingDef ParentName="BasePawn">
+    <defName>BoneThresher</defName>
+    <label>骨甲长尾�?/label>
+    <description>长尾鲨群体中的首领级个体。头部覆盖着厚重的骨质板，普通的电磁炮很难对其造成致命伤害。它通常带领一群虎纹长尾鲨协同作战�?/description>
+    <statBases>
+      <MoveSpeed>6.0</MoveSpeed> <!-- 稍慢但更�?-->
+      <ArmorRating_Sharp>0.85</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.70</ArmorRating_Blunt>
+      <MaxHitPoints>350</MaxHitPoints>
+    </statBases>
+    <tools>
+      <li>
+        <label>bone jaw</label>
+        <capacities><li>Bite</li></capacities>
+        <power>28</power>
+        <cooldownTime>2.0</cooldownTime>
+        <armorPenetrationBase>0.50</armorPenetrationBase>
+      </li>
+    </tools>
+    <race>
+      <body>Fish</body>
+      <baseBodySize>1.6</baseBodySize>
+      <baseHealthScale>3.0</baseHealthScale>
+      <wildness>0.95</wildness>
+    </race>
+    <comps>
+      <li Class="RimDive.CompProperties_SenseLightAndNoise" />
+    </comps>
+    <modExtensions>
+      <li Class="RimDive.WeaponExtension_StructureDamage">
+        <wallDamageMultiplier>4.0</wallDamageMultiplier>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>BoneThresher</defName>
+    <label>骨甲长尾�?/label>
+    <race>BoneThresher</race>
+    <combatPower>220</combatPower>
+    <ecoSystemWeight>0.8</ecoSystemWeight>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/BoneThresher/BoneThresher</texPath><drawSize>2.0</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- ==================== 寄生生物 (Parasites) ==================== -->
+
+  <!-- ==================== 寄生与特殊生�?(Parasites & Specials) ==================== -->
+
+  <!-- 深渊血�?(Abyssal Leech) - 极小体型，吸血 -->
+  <ThingDef ParentName="BasePawn">
+    <defName>AbyssalLeech</defName>
+    <label>深渊血�?/label>
+    <description>极度令人作呕的小型寄生虫。游动速度很快，会吸附在潜水员的防护服薄弱处吸血。虽然单体威胁不大，但通常成群出现�?/description>
+    <statBases>
+      <MoveSpeed>6.5</MoveSpeed>
+      <ArmorRating_Sharp>0.05</ArmorRating_Sharp>
+      <MaxHitPoints>25</MaxHitPoints>
+    </statBases>
+    <tools>
+      <li>
+        <label>sucker</label>
+        <capacities><li>ToxicBite</li></capacities> <!-- 使用吸血/有毒效果模拟 -->
+        <power>4</power>
+        <cooldownTime>1.0</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <body>Snake</body>
+      <baseBodySize>0.2</baseBodySize>
+      <baseHealthScale>0.3</baseHealthScale>
+      <herdAnimal>true</herdAnimal>
+      <wildness>1.0</wildness>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>AbyssalLeech</defName>
+    <label>深渊血�?/label>
+    <race>AbyssalLeech</race>
+    <combatPower>20</combatPower>
+    <ecoSystemWeight>0.05</ecoSystemWeight>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/Leech/Leech</texPath><drawSize>0.5</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- 锤头�?(Hammerhead) - 钝器/撞击特化 -->
+  <ThingDef ParentName="BasePawn">
+    <defName>AbyssalHammerhead</defName>
+    <label>锤头�?/label>
+    <description>长相怪异的中型掠食者。它的头部由致密的软骨组成，能够进行极高速度的冲撞。这种撞击不仅能让潜水员严重脑震荡，还能直接撞瘪潜艇的外部组件�?/description>
+    <statBases>
+      <MoveSpeed>5.5</MoveSpeed>
+      <ArmorRating_Blunt>0.60</ArmorRating_Blunt> <!-- 极高的钝器防�?-->
+      <ArmorRating_Sharp>0.30</ArmorRating_Sharp>
+      <MaxHitPoints>400</MaxHitPoints>
+    </statBases>
+    <tools>
+      <li>
+        <label>hammer head</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>35</power> <!-- 单发高伤 -->
+        <cooldownTime>3.5</cooldownTime> <!-- 攻击频率�?-->
+        <armorPenetrationBase>0.30</armorPenetrationBase>
+        <extraMeleeDamages>
+          <li>
+            <def>Stun</def> <!-- 附带极强的眩晕效�?-->
+            <amount>40</amount>
+          </li>
+        </extraMeleeDamages>
+      </li>
+    </tools>
+    <race>
+      <body>Fish</body>
+      <baseBodySize>2.0</baseBodySize>
+      <baseHealthScale>4.0</baseHealthScale>
+      <wildness>0.95</wildness>
+    </race>
+    <modExtensions>
+      <li Class="RimDive.WeaponExtension_StructureDamage">
+        <wallDamageMultiplier>3.0</wallDamageMultiplier>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>AbyssalHammerhead</defName>
+    <label>锤头�?/label>
+    <race>AbyssalHammerhead</race>
+    <combatPower>250</combatPower>
+    <ecoSystemWeight>0.8</ecoSystemWeight>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/Hammerhead/Hammerhead</texPath><drawSize>2.5</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- 注视�?(Watcher) - 心灵精神控制 -->
+  <ThingDef ParentName="BasePawn">
+    <defName>AbyssalWatcher</defName>
+    <label>注视�?/label>
+    <description>一种只存在于深渊深处的诡异球形生物。它那只巨大的独眼散发着不祥的光芒。它极少主动进行物理攻击，但会释放强烈的精神波，导致船员恐慌、呕吐，甚至陷入疯狂。深海怪物会因为它的存在而变得极度嗜血�?/description>
+    <statBases>
+      <MoveSpeed>3.0</MoveSpeed> <!-- 移动缓慢 -->
+      <ArmorRating_Sharp>0.40</ArmorRating_Sharp>
+      <MaxHitPoints>600</MaxHitPoints>
+    </statBases>
+    <tools>
+      <li>
+        <label>acid burn</label>
+        <capacities><li>ToxicBite</li></capacities>
+        <power>5</power>
+        <cooldownTime>2.0</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <body>Fish</body>
+      <baseBodySize>3.0</baseBodySize>
+      <baseHealthScale>6.0</baseHealthScale>
+      <wildness>1.0</wildness>
+    </race>
+    <comps>
+      <li Class="RimDive.CompProperties_WatcherGaze">
+        <gazeRadius>25</gazeRadius> <!-- 视野范围内引发精神崩�?-->
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>8</glowRadius> <!-- 它本身发�?-->
+        <glowColor>(150, 255, 100)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>AbyssalWatcher</defName>
+    <label>注视�?/label>
+    <race>AbyssalWatcher</race>
+    <combatPower>300</combatPower>
+    <ecoSystemWeight>1.0</ecoSystemWeight>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/Pawn/Animal/Watcher/Watcher</texPath><drawSize>3.0</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- 画皮感染�?(Husk Pawn) -->
+  <ThingDef ParentName="BasePawn">
+    <defName>HuskInfectedHuman</defName>
+    <label>画皮感染�?/label>
+    <description>被画皮寄生虫完全接管神经系统的人类遗骸。口部撕裂，长出了可怕的寄生触手。它们不再需要氧气，且具有极高的抗击打能力。被其咬伤有概率感染画皮寄生虫�?/description>
+    <statBases>
+      <MoveSpeed>4.0</MoveSpeed>
+      <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.60</ArmorRating_Blunt> <!-- 钝器抗性高 -->
+      <MaxHitPoints>120</MaxHitPoints>
+      <ComfyTemperatureMin>-100</ComfyTemperatureMin> <!-- 无视严寒 -->
+      <ToxicResistance>1.0</ToxicResistance>
+    </statBases>
+    <tools>
+      <li>
+        <label>parasite tentacle</label>
+        <capacities><li>ToxicBite</li></capacities> <!-- 自定义有毒咬�?-->
+        <power>14</power>
+        <cooldownTime>1.8</cooldownTime>
+        <armorPenetrationBase>0.10</armorPenetrationBase>
+        <extraMeleeDamages>
+          <li>
+            <def>ToxicBite</def> <!-- 触发 Hediff_HuskInfection -->
+            <amount>5</amount>
+          </li>
+        </extraMeleeDamages>
+      </li>
+    </tools>
+    <race>
+      <body>Human</body>
+      <baseBodySize>1.0</baseBodySize>
+      <baseHealthScale>1.2</baseHealthScale>
+      <wildness>1.0</wildness>
+      <foodType>CarnivoreAnimal, OvivoreAnimal</foodType>
+      <manhunterOnDamageChance>1.0</manhunterOnDamageChance>
+      <fleshType>Normal</fleshType>
+      <needsRest>false</needsRest>
+      <hasGenders>false</hasGenders>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>Husk</defName>
+    <label>画皮感染�?/label>
+    <race>HuskInfectedHuman</race>
+    <defaultFactionType>AncientsHostile</defaultFactionType> <!-- 作为遗迹/沉船敌人生成 -->
+    <combatPower>80</combatPower>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/Pawn/Humanlike/Husk/Husk</texPath><drawSize>1.0</drawSize></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- 画皮寄生 (Husk Infection Hediff) -->
+  <HediffDef>
+    <defName>HuskInfection</defName>
+    <label>画皮寄生</label>
+    <description>一种致命的寄生虫，最终会接管宿主的神经系统并引发异变�?/description>
+    <hediffClass>RimDive.Hediff_HuskInfection</hediffClass>
+    <defaultLabelColor>(0.8, 0.2, 0.8)</defaultLabelColor>
+    <initialSeverity>0.1</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>0.8</severityPerDay> <!-- 潜伏期短，病情恶化快 -->
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>潜伏�?/label>
+        <painOffset>0.1</painOffset>
+      </li>
+      <li>
+        <minSeverity>0.4</minSeverity>
+        <label>发作�?(失语)</label>
+        <painOffset>0.3</painOffset>
+        <capMods>
+          <li><capacity>Talking</capacity><offset>-1.0</offset></li> <!-- 无法说话 -->
+          <li><capacity>Breathing</capacity><offset>-0.2</offset></li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.8</minSeverity>
+        <label>转化晚期 (水下呼吸)</label>
+        <painOffset>0.5</painOffset>
+        <capMods>
+          <li><capacity>Talking</capacity><offset>-1.0</offset></li>
+          <li><capacity>Breathing</capacity><offset>0.5</offset></li> <!-- 寄生虫接管呼吸，小人不再需要氧气罐 -->
+        </capMods>
+        <mentalStateGivers>
+          <li>
+            <mentalState>WanderPsychotic</mentalState>
+            <mtbDays>0.5</mtbDays>
+          </li>
+        </mentalStateGivers>
+      </li>
+      <li>
+        <minSeverity>1.0</minSeverity>
+        <label>完全转化 (死亡)</label>
+        <!-- 达到 1.0 时，C# 逻辑 (Hediff_HuskInfection.Tick) 会杀死小人并生成 HuskInfectedHuman -->
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ==================== 深渊巨兽 (Leviathans - 原有定义保留) ==================== -->
+  <!-- 摩螺�?(Moloch) -->
+  <ThingDef ParentName="BasePawn">
+    <defName>MolochBoss</defName>
+    <label>摩螺�?/label>
+    <description>巨大的浮空装甲生物，拥有足以瘫痪潜艇电力的EMP攻击�?/description>
+    <statBases><ArmorRating_Blunt>0.95</ArmorRating_Blunt></statBases>
+    <race><baseBodySize>12</baseBodySize><baseHealthScale>40</baseHealthScale></race>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>Moloch</defName>
+    <label>摩螺�?/label>
+    <race>MolochBoss</race>
+    <combatPower>5000</combatPower>
+  </PawnKindDef>
+
+  <!-- 黑摩螺克 (Black Moloch) -->
+  <ThingDef ParentName="BasePawn">
+    <defName>BlackMolochBoss</defName>
+    <label>黑摩螺克</label>
+    <description>极其罕见的摩螺克变种。外壳几乎坚不可摧，并且EMP脉冲的范围更广，破坏力更强�?/description>
+    <statBases><ArmorRating_Blunt>1.5</ArmorRating_Blunt><ArmorRating_Sharp>0.9</ArmorRating_Sharp><MaxHitPoints>8000</MaxHitPoints></statBases>
+    <race><baseBodySize>14</baseBodySize><baseHealthScale>45</baseHealthScale></race>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>BlackMoloch</defName>
+    <label>黑摩螺克</label>
+    <race>BlackMolochBoss</race>
+    <combatPower>6000</combatPower>
+  </PawnKindDef>
+
+  <!-- 拉奇 (Latcher) -->
+  <ThingDef ParentName="BasePawn">
+    <defName>LatcherBoss</defName>
+    <label>拉奇</label>
+    <description>潜伏在深渊边缘的钩刺怪，会使用长舌将潜艇拖向深处�?/description>
+    <race><baseBodySize>8</baseBodySize><baseHealthScale>30</baseHealthScale></race>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>Latcher</defName>
+    <label>拉奇</label>
+    <race>LatcherBoss</race>
+    <combatPower>4500</combatPower>
+  </PawnKindDef>
+
+  <!-- 卡律布狄�?(Charybdis) -->
+  <ThingDef ParentName="BasePawn">
+    <defName>CharybdisBoss</defName>
+    <label>卡律布狄�?/label>
+    <description>拥有无数触手的深渊猎食者。移动速度极快，一旦被其缠上，潜艇将在巨大的撕扯力下解体�?/description>
+    <statBases><MoveSpeed>7.5</MoveSpeed><ArmorRating_Sharp>0.85</ArmorRating_Sharp><MaxHitPoints>12000</MaxHitPoints></statBases>
+    <race><baseBodySize>15</baseBodySize><baseHealthScale>35</baseHealthScale></race>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>Charybdis</defName>
+    <label>卡律布狄�?/label>
+    <race>CharybdisBoss</race>
+    <combatPower>7000</combatPower>
+  </PawnKindDef>
+
+  <!-- 末日蠕虫 (Endworm) - 多格实体�?-->
+  <ThingDef ParentName="BasePawn">
+    <defName>Endworm_Pro</defName>
+    <label>末日蠕虫</label>
+    <description>能够轻易碾碎舰船装甲的恐怖存在，它是深海中最纯粹的毁灭象征�?/description>
+    <thingClass>RimDive.LeviathanSegment</thingClass>
+    <graphicData><texPath>Things/Pawn/Leviathan/Endworm_Placeholder</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(12,12)</drawSize></graphicData>
+    <statBases><MaxHitPoints>15000</MaxHitPoints><MoveSpeed>6.5</MoveSpeed><ArmorRating_Sharp>0.98</ArmorRating_Sharp></statBases>
+    <size>(5,5)</size>
+    <comps><li Class="RimDive.CompProperties_LeviathanController" /></comps>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>Endworm</defName>
+    <label>末日蠕虫</label>
+    <race>Endworm_Pro</race>
+    <combatPower>8000</combatPower>
+  </PawnKindDef>
+
+  <!-- [原创] 虚空利维�?(Void Leviathan) - 多格实体�?-->
+  <ThingDef ParentName="BasePawn">
+    <defName>VoidLeviathan_Pro</defName>
+    <label>虚空利维�?(原创)</label>
+    <description>在绝对的黑暗中进化出的异星梦魇。它的身体半透明，能够免疫大部分能量武器的直击，并在水中极速穿梭�?/description>
+    <thingClass>RimDive.LeviathanSegment</thingClass>
+    <graphicData><texPath>Things/Pawn/Leviathan/VoidLeviathan_Placeholder</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(14,14)</drawSize></graphicData>
+    <statBases><MaxHitPoints>10000</MaxHitPoints><MoveSpeed>9.5</MoveSpeed><ArmorRating_Sharp>1.2</ArmorRating_Sharp><ArmorRating_Heat>2.0</ArmorRating_Heat></statBases>
+    <size>(6,6)</size>
+    <comps><li Class="RimDive.CompProperties_LeviathanController" /></comps>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>VoidLeviathan</defName>
+    <label>虚空利维�?/label>
+    <race>VoidLeviathan_Pro</race>
+    <combatPower>9000</combatPower>
+  </PawnKindDef>
+
+  <!-- [原创] 渊海古神 (Abyssal Kraken) -->
+  <ThingDef ParentName="BasePawn">
+    <defName>AbyssalKrakenBoss</defName>
+    <label>渊海古神 (原创)</label>
+    <description>自远古时期存活至今的超级头足类生物。能喷吐高腐蚀性墨汁，其巨大触手能够直接将潜艇甲板拍碎�?/description>
+    <statBases><MoveSpeed>5.0</MoveSpeed><ArmorRating_Blunt>0.8</ArmorRating_Blunt><MaxHitPoints>20000</MaxHitPoints></statBases>
+    <race><baseBodySize>18</baseBodySize><baseHealthScale>50</baseHealthScale></race>
+  </ThingDef>
+
+  <PawnKindDef>
+    <defName>AbyssalKraken</defName>
+    <label>渊海古神</label>
+    <race>AbyssalKrakenBoss</race>
+    <combatPower>10000</combatPower>
+  </PawnKindDef>
+  <!-- 注视者狂�?Buff (Watcher Frenzy Hediff) -->
+  <HediffDef>
+    <defName>WatcherFrenzy</defName>
+    <label>深渊注视狂暴</label>
+    <description>由于受到注视者精神波的刺激，该生物进入了极度嗜血的状态。移动速度和攻击频率大幅提升，并且无视疼痛�?/description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(255, 50, 50)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1200</disappearsAfterTicks> <!-- 持续 20 �?-->
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.1</painFactor> <!-- 无视90%的疼�?-->
+        <capMods>
+          <li><capacity>Moving</capacity><offset>0.5</offset></li> <!-- 提升 50% 移动速度 -->
+          <li><capacity>Manipulation</capacity><offset>0.5</offset></li> <!-- 提升攻击速度 -->
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

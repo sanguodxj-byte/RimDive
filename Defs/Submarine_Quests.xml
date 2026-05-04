@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 任务地标定义 (SiteDefs) -->
+  <SiteDef>
+    <defName>Site_InfestedBeacon</defName>
+    <label>被感染的信标站</label>
+    <description>一座因遭受深海生物袭击而失去联系的自动化信标站。由于未能及时维护，内部可能已经成为了爬行者或迅猛龙的巢穴。</description>
+    <workerClass>SiteWorker</workerClass>
+    <sitePartsTags>
+      <li>InfestedBeacon_Threat</li>
+    </sitePartsTags>
+  </SiteDef>
+
+  <SiteDef>
+    <defName>Site_RogueOutpost</defName>
+    <label>叛军深海据点</label>
+    <description>一座由敌对势力在深渊中秘密建立的武装据点。它被厚重的抗压舱壁和防空电磁炮保护着。</description>
+    <workerClass>SiteWorker</workerClass>
+    <sitePartsTags>
+      <li>RogueOutpost_Threat</li>
+    </sitePartsTags>
+  </SiteDef>
+
+  <!-- 任务生成部件 (SitePartDefs) -->
+  <SitePartDef>
+    <defName>InfestedBeacon_Threat</defName>
+    <label>深海生物群</label>
+    <description>一群占据了信标站的深海怪物。</description>
+    <workerClass>SitePartWorker_AnimalIncident</workerClass> <!-- 使用动物生成逻辑作为替代 -->
+  </SitePartDef>
+
+  <SitePartDef>
+    <defName>RogueOutpost_Threat</defName>
+    <label>武装驻军</label>
+    <description>驻扎在据点内的敌对武装人员和自动防御炮塔。</description>
+    <workerClass>SitePartWorker_Outpost</workerClass>
+  </SitePartDef>
+
+  <!-- 任务一：清理信标站 (QuestScriptDef) -->
+  <QuestScriptDef>
+    <defName>Barotrauma_Quest_CleanBeacon</defName>
+    <rootSelectionWeight>0.8</rootSelectionWeight>
+    <rootMinPoints>300</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->静默的信标</li>
+        <li>questName->信标站清理行动</li>
+        <li>questName->深渊里的求救信号</li>
+        <li>questName->[asker_faction_name]的紧急委托</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->通讯频道里爆出一阵刺耳的静电杂音，[asker_faction_name] 的 [asker_nameDef] 疲惫而焦急的声音穿透了噪音：\n\n“这里是指挥部，能听到吗？舰长，深渊航线出事了。坐标 [siteTile_label] 附近的关键自动化信标站突然沉寂，系统在断联前传回的最后一次声呐快照简直是一场噩梦……屏幕上密密麻麻全是未知生物突破气密舱的红色警报。”\n\n[asker_nameDef] 深吸了一口气，似乎在压抑恐慌：“没有那个信标，整条海沟的贸易潜艇都在盲飞，我们承担不起这种伤亡。我需要你们的潜艇立刻开赴现场，把里面那些……不管是什么鬼东西，统统清理干净，然后手动重启主控终端。”\n\n“听着，我已经授权在信标站的密封对接舱里给你们预留了一批化石燃料，就当是定金。但你们得活着拿到它。站内生命维持系统肯定已经停摆，绝对的严寒和致命的水压会是比怪物更难缠的敌人。检查你们的深渊潜水服，检查每一个氧气罐……祝你们好运，指挥部通话完毕。”</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_SubScript">
+          <def>Util_RandomizePointsChallengeRating</def>
+          <parms>
+            <pointsFactorTwoStar>1.5</pointsFactorTwoStar>
+            <pointsFactorThreeStar>2.0</pointsFactorThreeStar>
+          </parms>
+        </li>
+        <li Class="QuestNode_GetMap" />
+        <li Class="QuestNode_GetPawn">
+          <storeAs>asker</storeAs>
+          <mustBeFactionLeader>true</mustBeFactionLeader>
+          <allowPermanentEnemyFaction>false</allowPermanentEnemyFaction>
+        </li>
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+        </li>
+        <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+          <storeAs>sitePartDefs</storeAs>
+          <sitePartsTags>
+            <li>InfestedBeacon_Threat</li>
+          </sitePartsTags>
+        </li>
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>AncientsHostile</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+        <li Class="QuestNode_GenerateSite">
+          <siteDef>Site_InfestedBeacon</siteDef>
+          <sitePartsParams>$sitePartsParams</sitePartsParams>
+          <tile>$siteTile</tile>
+          <faction>AncientsHostile</faction>
+          <storeAs>site</storeAs>
+        </li>
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+        <li Class="QuestNode_SignalOnMapObjectDeleted">
+          <mapObject>$site</mapObject>
+          <inSignal>site.Destroyed</inSignal>
+          <outSignal>siteDeleted</outSignal>
+        </li>
+        <li Class="QuestNode_SignalOnMapObjectDeleted">
+          <mapObject>$site</mapObject>
+          <inSignal>site.AllEnemiesDefeated</inSignal>
+          <outSignal>questCompleted</outSignal>
+        </li>
+        <li Class="QuestNode_EndNode">
+          <inSignal>siteDeleted</inSignal>
+          <outcome>Fail</outcome>
+        </li>
+        <li Class="QuestNode_EndNode">
+          <inSignal>questCompleted</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>true</sendStandardLetter>
+        </li>
+        <!-- 任务奖励 -->
+        <li Class="QuestNode_GiveRewards">
+          <inSignal>questCompleted</inSignal>
+          <parms>
+            <allowGoodwill>true</allowGoodwill>
+            <allowRoyalFavor>false</allowRoyalFavor>
+            <chosenPawnSignal>ChosenPawnForReward</chosenPawnSignal>
+          </parms>
+          <customLetterLabel>信标站清理完成</customLetterLabel>
+          <customLetterText>[asker_nameDef] 对你肃清了信标站表示感谢。航线已经恢复，以下是你的奖励。</customLetterText>
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+  <!-- 任务二：摧毁深海据点 (QuestScriptDef) -->
+  <QuestScriptDef>
+    <defName>Barotrauma_Quest_DestroyOutpost</defName>
+    <rootSelectionWeight>0.6</rootSelectionWeight>
+    <rootMinPoints>800</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->[site_faction_name]的覆灭</li>
+        <li>questName->深渊打击行动</li>
+        <li>questName->摧毁[site_label]</li>
+        <li>questName->反叛军清剿合同</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->你收到了一份经过多重加密的绝密合同，发件人是 [asker_faction_name] 的首领 [asker_nameDef]：\n\n“舰长，我们遇到了硬茬。侦察船刚刚确认，[site_faction_name] 的那帮疯子在深渊海沟的崖壁上建起了一座武装据点 ([site_label])。他们部署了大功率的声呐干扰器，已经有三支满载钨钢的运输舰队在那里失踪了。”\n\n“我不管你用什么方法，轨道炮轰击也好，派遣突击队强行接舷也罢——我只要那个据点从雷达上彻底消失。拔除他们的防空阵地，摧毁核心反应堆，或者杀光里面每一个喘气的活物。”\n\n“这是一趟有去无回的单程票，所以我开出了你们无法拒绝的价格。成功摧毁据点后，里面剩下的所有高阶武器、外星科技和物资都归你，我们还会额外打一笔巨额信用点到你的账上。但请记住，这是一场深海攻坚战，如果你的潜艇装甲不够厚，就别去送死。”</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_SubScript">
+          <def>Util_RandomizePointsChallengeRating</def>
+          <parms>
+            <pointsFactorTwoStar>1.5</pointsFactorTwoStar>
+            <pointsFactorThreeStar>2.0</pointsFactorThreeStar>
+          </parms>
+        </li>
+        <li Class="QuestNode_GetMap" />
+        <li Class="QuestNode_GetPawn">
+          <storeAs>asker</storeAs>
+          <mustBeFactionLeader>true</mustBeFactionLeader>
+          <allowPermanentEnemyFaction>false</allowPermanentEnemyFaction>
+        </li>
+        <li Class="QuestNode_GetFaction">
+          <allowEnemy>true</allowEnemy>
+          <mustBePermanentEnemy>true</mustBePermanentEnemy>
+          <storeAs>enemyFaction</storeAs>
+        </li>
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>false</preferCloserTiles>
+        </li>
+        <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+          <storeAs>sitePartDefs</storeAs>
+          <sitePartsTags>
+            <li>RogueOutpost_Threat</li>
+          </sitePartsTags>
+        </li>
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$enemyFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+        <li Class="QuestNode_GenerateSite">
+          <siteDef>Site_RogueOutpost</siteDef>
+          <sitePartsParams>$sitePartsParams</sitePartsParams>
+          <tile>$siteTile</tile>
+          <faction>$enemyFaction</faction>
+          <storeAs>site</storeAs>
+        </li>
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+        <!-- 胜利条件：击败所有敌人 -->
+        <li Class="QuestNode_SignalOnMapObjectDeleted">
+          <mapObject>$site</mapObject>
+          <inSignal>site.AllEnemiesDefeated</inSignal>
+          <outSignal>questCompleted</outSignal>
+        </li>
+        <!-- 失败条件：超时 (20天) -->
+        <li Class="QuestNode_Delay">
+          <delayTicks>1200000</delayTicks> <!-- 20 days -->
+          <outSignal>questTimeout</outSignal>
+        </li>
+        <li Class="QuestNode_EndNode">
+          <inSignal>questTimeout</inSignal>
+          <outcome>Fail</outcome>
+          <customLetterLabel>合同逾期：据点打击失败</customLetterLabel>
+          <customLetterText>[site_faction_name] 的据点已经转移了阵地。你错失了摧毁他们的机会，[asker_nameDef] 对你的效率感到失望。</customLetterText>
+        </li>
+        <li Class="QuestNode_EndNode">
+          <inSignal>questCompleted</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>true</sendStandardLetter>
+        </li>
+        <li Class="QuestNode_GiveRewards">
+          <inSignal>questCompleted</inSignal>
+          <parms>
+            <allowGoodwill>true</allowGoodwill>
+            <allowRoyalFavor>false</allowRoyalFavor>
+            <chosenPawnSignal>ChosenPawnForReward</chosenPawnSignal>
+          </parms>
+          <customLetterLabel>据点摧毁确认</customLetterLabel>
+          <customLetterText>[site_faction_name] 的海洋据点已化为废墟。[asker_nameDef] 非常满意你的武力威慑，这是他们承诺的巨额赏金和稀有装备。</customLetterText>
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+</Defs>

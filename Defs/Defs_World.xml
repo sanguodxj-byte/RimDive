@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 基础滤镜定义 -->
+  <MapConditionDef Name="SubmarineFilterBase" Abstract="True">
+    <conditionClass>RimDive.MapCondition_DepthFilter</conditionClass>
+  </MapConditionDef>
+
+  <!-- 浅海滤镜：微蓝，可见度高 -->
+  <MapConditionDef Parent="SubmarineFilterBase">
+    <defName>ShallowWater_Filter</defName>
+    <label>浅海光照</label>
+    <description>阳光尚能穿透水面，呈现出清澈的蓝色�?/description>
+    <exclusive>true</exclusive>
+    <modExtensions>
+      <li Class="RimDive.FilterExtension">
+        <skyColor>(0.3, 0.5, 0.8)</skyColor>
+        <lightIntensity>0.8</lightIntensity>
+      </li>
+    </modExtensions>
+  </MapConditionDef>
+
+  <!-- 深渊滤镜：极黑，仅声呐可�?-->
+  <MapConditionDef Parent="SubmarineFilterBase">
+    <defName>AbyssalWater_Filter</defName>
+    <label>深渊黑暗</label>
+    <description>绝对的黑暗。只有潜艇的聚光灯和声呐能穿透这里的恐怖�?/description>
+    <exclusive>true</exclusive>
+    <modExtensions>
+      <li Class="RimDive.FilterExtension">
+        <skyColor>(0.01, 0.01, 0.03)</skyColor>
+        <lightIntensity>0.05</lightIntensity>
+      </li>
+    </modExtensions>
+  </MapConditionDef>
+
+  <!-- 深海生物群系：深渊平�?(Abyssal Plain) -->
+  <BiomeDef>
+    <defName>AbyssalPlain</defName>
+    <label>深渊平原</label>
+    <description>海洋的最深处。这里潜伏着末日蠕虫和摩螺克等巨兽。在此深度，异象黑暗（Unnatural Darkness）将笼罩一切�?/description>
+    <workerClass>RimDive.BiomeWorker_Abyssal</workerClass>
+    <inVacuum>true</inVacuum>
+    <modExtensions>
+      <li Class="RimDive.BiomeExtension_Pressure">
+        <pressureLevel>3</pressureLevel>
+      </li>
+    </modExtensions>
+  </BiomeDef>
+
+  <!-- 超深渊生物群�?(Ultra-Abyssal Plain) -->
+  <BiomeDef>
+    <defName>UltraAbyssalPlain</defName>
+    <label>超深渊死�?/label>
+    <description>超越了常规海洋的极限。这里的水压足以瞬间粉碎标准潜艇，并且绝对的异常黑暗中潜藏着不可名状的恐怖�?/description>
+    <workerClass>RimDive.BiomeWorker_UltraAbyssal</workerClass>
+    <inVacuum>true</inVacuum>
+    <modExtensions>
+      <li Class="RimDive.BiomeExtension_Pressure">
+        <pressureLevel>5</pressureLevel>
+      </li>
+    </modExtensions>
+  </BiomeDef>
+</Defs>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 信标站合同终�?(Quest Terminal) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Beacon_QuestTerminal</defName>
+    <label>深海合同终端</label>
+    <description>连接到深海联盟指挥部。你可以通过此终端接受高报酬的清理、搜救或猎杀合同�?/description>
+    <thingClass>RimDive.Building_QuestTerminal</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Submarine/QuestTerminal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <WorkToBuild>2000</WorkToBuild>
+    </statBases>
+    <building>
+      <isAirtight>true</isAirtight>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>200</basePowerConsumption>
+      </li>
+    </comps>
+    <designationCategory>Misc</designationCategory>
+  </ThingDef>
+
+  <!-- 信标站贸易站 (Trade Terminal) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Beacon_TradeTerminal</defName>
+    <label>信标站自动补给机</label>
+    <description>一个自动化的贸易界面，允许通过白银交换潜艇必需品。这里通常储备有大量的化石燃料和干燥木材�?/description>
+    <thingClass>Building_CommsConsole</thingClass> <!-- Reusing Comm Console for trade -->
+    <graphicData>
+      <texPath>Things/Building/Submarine/TradeTerminal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <building>
+      <isAirtight>true</isAirtight>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>150</basePowerConsumption>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

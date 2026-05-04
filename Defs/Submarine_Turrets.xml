@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 远程炮塔控制�?-->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Submarine_TurretConsole</defName>
+    <label>潜艇火控控制�?/label>
+    <description>通过硬接线链接潜艇外部武器的控制面板。操作员可以在绝对安全的舰壳内部控制危险深海中的炮塔�?/description>
+    <thingClass>RimDive.Building_TurretConsole</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Submarine/TurretConsole</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>1000</WorkToBuild>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>150</basePowerConsumption>
+      </li>
+    </comps>
+    <building>
+      <isAirtight>false</isAirtight>
+    </building>
+    <modExtensions>
+      <li Class="RimDive.BuildingExtension_SubmarineOnly" />
+    </modExtensions>
+    <researchPrerequisites>
+      <li>Submarine_BasicDefense</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- 外部炮塔基类 -->
+  <ThingDef Name="SubmarineTurretBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>Building_TurretGun</thingClass>
+    <category>Building</category>
+    <building>
+      <isAirtight>false</isAirtight>
+      <ai_combatDangerous>true</ai_combatDangerous>
+    </building>
+    <comps>
+      <!-- 必须可操�?(Mannable)，补丁会使其能够被控制台“跨墙操作�?-->
+      <li Class="CompProperties_Mannable">
+        <manWorkType>Violent</manWorkType>
+      </li>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>300</basePowerConsumption>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="RimDive.BuildingExtension_SubmarineOnly" />
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 1. 电磁�?(Coilgun) -->
+  <ThingDef ParentName="SubmarineTurretBase">
+    <defName>Submarine_Coilgun</defName>
+    <label>外部电磁�?/label>
+    <description>潜艇的标准武器。射速快，弹药便宜，非常适合清理成群的爬行者或迅猛龙�?/description>
+    <graphicData>
+      <texPath>Things/Building/Submarine/Turrets/Coilgun_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <statBases><MaxHitPoints>400</MaxHitPoints><WorkToBuild>3500</WorkToBuild></statBases>
+    <building>
+      <turretGunDef>Gun_SubmarineCoilgunWeapon</turretGunDef>
+      <turretBurstCooldownTime>1.5</turretBurstCooldownTime>
+    </building>
+    <researchPrerequisites>
+      <li>Submarine_BasicDefense</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- 2. 连装电磁�?(Double Coilgun) -->
+  <ThingDef ParentName="SubmarineTurretBase">
+    <defName>Submarine_DoubleCoilgun</defName>
+    <label>连装电磁�?/label>
+    <description>升级版电磁炮。双管齐发，火力密度加倍，但能源消耗和填装时间也有所增加�?/description>
+    <graphicData>
+      <texPath>Things/Building/Submarine/Turrets/DoubleCoilgun_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <statBases><MaxHitPoints>500</MaxHitPoints><WorkToBuild>5500</WorkToBuild></statBases>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>600</basePowerConsumption>
+      </li>
+    </comps>
+    <building>
+      <turretGunDef>Gun_SubmarineDoubleCoilgunWeapon</turretGunDef>
+      <turretBurstCooldownTime>2.0</turretBurstCooldownTime>
+    </building>
+    <researchPrerequisites>
+      <li>Submarine_AdvancedDefense</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- 3. 高射�?散弹�?(Flak Cannon) -->
+  <ThingDef ParentName="SubmarineTurretBase">
+    <defName>Submarine_FlakCannon</defName>
+    <label>深海高射�?/label>
+    <description>发射在一定距离爆炸的破片弹。在对抗紧密集群的敌人或试图逼退虎纹长尾鲨时有奇效�?/description>
+    <graphicData>
+      <texPath>Things/Building/Submarine/Turrets/FlakCannon_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <statBases><MaxHitPoints>600</MaxHitPoints><WorkToBuild>6000</WorkToBuild></statBases>
+    <building>
+      <turretGunDef>Gun_SubmarineFlakWeapon</turretGunDef>
+      <turretBurstCooldownTime>3.5</turretBurstCooldownTime>
+    </building>
+    <researchPrerequisites>
+      <li>Submarine_AdvancedDefense</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- 4. 轨道�?(Railgun) -->
+  <ThingDef ParentName="SubmarineTurretBase">
+    <defName>Submarine_Railgun</defName>
+    <label>外部轨道�?/label>
+    <description>极其缓慢、极其昂贵，但具有毁灭性的破坏力。它是深海航行中唯一能贯穿末日蠕虫或摩螺克重甲的舰载武器�?/description>
+    <graphicData>
+      <texPath>Things/Building/Submarine/Turrets/Railgun_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <statBases><MaxHitPoints>800</MaxHitPoints><WorkToBuild>12000</WorkToBuild></statBases>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>1500</basePowerConsumption> <!-- 巨额电力需�?-->
+      </li>
+    </comps>
+    <building>
+      <turretGunDef>Gun_SubmarineRailgunWeapon</turretGunDef>
+      <turretBurstCooldownTime>10.0</turretBurstCooldownTime>
+    </building>
+    <researchPrerequisites>
+      <li>Submarine_HeavyArtillery</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+</Defs>

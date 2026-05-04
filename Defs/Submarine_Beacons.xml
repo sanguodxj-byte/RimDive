@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <WorldObjectDef>
+    <defName>Submarine_BeaconStation</defName>
+    <label>深海信标�?/label>
+    <description>由深海联盟建立的自动化补给与中继站。它们是深渊中的灯塔，为过往潜艇提供高压氧气、化石燃料、木材补给以及利润丰厚的深海猎杀合同�?/description>
+    <worldObjectClass>RimDive.OceanBeacon_WorldObject</worldObjectClass>
+    <texture>World/WorldObjects/BeaconStation_Icon</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>World/WorldObjects/BeaconStation_Icon_Expand</expandingIconTexture>
+    <expandingIconPriority>90</expandingIconPriority>
+    <comps>
+      <li Class="RimWorld.Planet.CompProperties_Glow">
+        <glowRadius>10</glowRadius>
+        <glowColor>(0, 255, 120)</glowColor>
+      </li>
+    </comps>
+  </WorldObjectDef>
+</Defs>

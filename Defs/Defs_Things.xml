@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 潜艇核心结构 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>SubmarineReactor</defName>
+    <label>潜艇核反应堆</label>
+    <thingClass>Building</thingClass>
+    <graphicData><texPath>Things/Building/SubmarineReactor</texPath><graphicClass>Graphic_Single</graphicClass><drawSize>(3,3)</drawSize></graphicData>
+    <statBases><MaxHitPoints>2000</MaxHitPoints><WorkToBuild>20000</WorkToBuild></statBases>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerPlant</compClass><basePowerConsumption>-8000</basePowerConsumption></li>
+      <li Class="CompProperties_Refuelable">
+        <fuelCapacity>200</fuelCapacity>
+        <fuelFilter><thingDefs><li>Chemfuel</li><li>WoodLog</li></thingDefs></fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+      </li>
+    </comps>
+    <building><isAirtight>true</isAirtight></building>
+    <researchPrerequisites>
+      <li>Submarine_AbyssalEngineering</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- 潜艇压载引擎 (相当�?GravEngine) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Submarine_BallastEngine</defName>
+    <label>潜艇压载推进发动�?/label>
+    <thingClass>RimWorld.Building_GravEngine</thingClass> <!-- 兼容 Odyssey 逻辑 -->
+    <graphicData><texPath>Things/Building/SubmarineEngine</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(5,5)</drawSize></graphicData>
+    <statBases><MaxHitPoints>1500</MaxHitPoints></statBases>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>2000</basePowerConsumption></li>
+      <li Class="CompProperties_Refuelable">
+        <fuelCapacity>150</fuelCapacity>
+        <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+        <fuelFilter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <autoRefuelPercent>0.5</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+      </li>
+    </comps>
+    <building><isAirtight>true</isAirtight><shipPart>true</shipPart></building>
+    <researchPrerequisites>
+      <li>Submarine_BasicEngineering</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef Name="BulkheadBase" ParentName="BuildingBase" Abstract="True">
+    <building><isAirtight>true</isAirtight></building>
+  </ThingDef>
+
+  <ThingDef ParentName="BulkheadBase">
+    <defName>Bulkhead_Standard</defName>
+    <label>标准抗压舱壁</label>
+    <statBases><MaxHitPoints>500</MaxHitPoints></statBases>
+    <researchPrerequisites>
+      <li>Submarine_BasicEngineering</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="BulkheadBase">
+    <defName>Bulkhead_Reinforced</defName>
+    <label>加固型抗压舱�?/label>
+    <description>采用玻璃钢加强，可承受中等深度水压�?/description>
+    <statBases><MaxHitPoints>1000</MaxHitPoints></statBases>
+    <researchPrerequisites>
+      <li>Submarine_ReinforcedStructures</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="BulkheadBase">
+    <defName>Bulkhead_Abyssal</defName>
+    <label>深渊级抗压舱�?/label>
+    <statBases><MaxHitPoints>2500</MaxHitPoints></statBases>
+    <researchPrerequisites>
+      <li>Submarine_AbyssalEngineering</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <!-- 武器 -->
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp">
+    <defName>Melee_BoardingAxe</defName>
+    <label>登船�?/label>
+    <tools><li><label>head</label><capacities><li>Cut</li></capacities><power>28</power><cooldownTime>1.8</cooldownTime></li></tools>
+    <modExtensions><li Class="RimDive.WeaponExtension_StructureDamage"><wallDamageMultiplier>5.0</wallDamageMultiplier></li></modExtensions>
+    <recipeMaker>
+      <researchPrerequisite>Submarine_BasicDefense</researchPrerequisite>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- 聚光�?-->
+  <ThingDef ParentName="BuildingBase">
+    <defName>Submarine_Spotlight</defName>
+    <label>潜艇大功率聚光灯</label>
+    <thingClass>RimDive.Building_SubmarineSpotlight</thingClass>
+    <statBases><MaxHitPoints>300</MaxHitPoints></statBases>
+    <comps><li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>400</basePowerConsumption></li></comps>
+    <building><isAirtight>false</isAirtight></building>
+    <modExtensions>
+      <li Class="RimDive.SpotlightExtension"><beamLength>25</beamLength><beamWidth>45</beamWidth><beamColor>(1, 1, 0.9, 0.5)</beamColor></li>
+    </modExtensions>
+    <researchPrerequisites>
+      <li>Submarine_BasicEngineering</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+</Defs>

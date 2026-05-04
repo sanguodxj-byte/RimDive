@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Submarine Hull -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>SubmarineHull</defName>
+    <label>submarine hull</label>
+    <description>A thick, pressure-resistant wall made from titanium-steel alloys. It is completely airtight and can withstand the crushing depths of the abyss.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Things/Building/SubmarineHull_Atlas</texPath>
+      <graphicClass>Graphic_Appearance</graphicClass>
+      <linkType>Basic</linkType>
+      <linkFlags>
+        <li>Wall</li>
+      </linkFlags>
+      <damageData>
+        <cornerTL>Damage/Wall_Corner_TL</cornerTL>
+        <cornerTR>Damage/Wall_Corner_TR</cornerTR>
+        <cornerBL>Damage/Wall_Corner_BL</cornerBL>
+        <cornerBR>Damage/Wall_Corner_BR</cornerBR>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Things/Building/SubmarineHull_Icon</uiIconPath>
+    <statBases>
+      <MaxHitPoints>450</MaxHitPoints>
+      <WorkToBuild>150</WorkToBuild>
+      <Flammability>0.0</Flammability>
+      <MeditationFocusStrength>0.22</MeditationFocusStrength>
+    </statBases>
+    <costList>
+      <li>Steel</li>
+      <li>Titanium</li>
+    </costList>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <isInert>true</isInert>
+      <isAirtight>true</isAirtight> <!-- Odyssey Feature -->
+    </building>
+    <damageMultipliers>
+      <li>
+        <damageDef>Bomb</damageDef>
+        <multiplier>1.5</multiplier>
+      </li>
+    </damageMultipliers>
+    <designationCategory>Structure</designationCategory>
+    <staticSunShadowHeight>1.0</staticSunShadowHeight>
+    <blockLight>true</blockLight>
+    <canOverlapZones>false</canOverlapZones>
+    <fertility>0</fertility>
+  </ThingDef>
+
+  <!-- Abyssal Biome -->
+  <BiomeDef>
+    <defName>AbyssalSea</defName>
+    <label>abyssal sea</label>
+    <description>The dark, pressurized depths of the ocean. Without a submarine or a high-pressure suit, everything is crushed by the weight of the water. Dangerous leviathans lurk in the darkness.</description>
+    <workerClass>RimDive.BiomeWorker_Abyssal</workerClass>
+    <isDeepSea>true</isDeepSea> <!-- Custom property for C# logic -->
+    <inVacuum>true</inVacuum> <!-- Re-using Odyssey's inVacuum for pressure logic -->
+    <animalDensity>0.1</animalDensity>
+    <plantDensity>0</plantDensity>
+    <settlementSelectionWeight>0</settlementSelectionWeight>
+    <canBuildBase>false</canBuildBase>
+    <basePrice>100</basePrice>
+    <texture>World/Biomes/AbyssalSea</texture>
+    <foragingFoodDef>RawFish</foragingFoodDef>
+    <wildAnimals>
+      <li>
+        <animal>DeepSeaCrawler</animal>
+        <commonality>1.0</commonality>
+      </li>
+      <li>
+        <animal>Hammerhead</animal>
+        <commonality>0.2</commonality>
+      </li>
+    </wildAnimals>
+  </BiomeDef>
+
+</Defs>

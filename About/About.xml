@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>RimDive</name>
+  <packageId>RimDive.Mod</packageId>
+  <author>RimModder</author>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>Ludeon.RimWorld.Odyssey</packageId>
+      <displayName>RimWorld - Odyssey</displayName>
+    </li>
+  </modDependencies>
+  <description>Bring the deep sea terror of Barotrauma into RimWorld! Experience deep sea pressure, build submarines with a unique deck system, and fight abyssal monsters like the Endworm. Now fully integrated with Odyssey 1.6 mechanics.</description>
+</ModMetaData>
